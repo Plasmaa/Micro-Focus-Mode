@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 200px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #333;
+    }
+    button {
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #005a9e;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #666;
+    }
+    .shortcut {
+      font-weight: bold;
+      color: #0078d4;
+    }
+  </style>
+</head>
+<body>
+  <h2>Micro-Focus</h2>
+  <button id="toggleBtn">Toggle Focus</button>
+  <div class="hint">
+    Or press <span class="shortcut">Ctrl+Shift+F</span>
+  </div>
+  <div class="hint">
+    Press <span class="shortcut">ESC</span> to exit
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

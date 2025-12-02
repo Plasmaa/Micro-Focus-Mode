@@ -1,0 +1,49 @@
+/* Overlay backdrop */
+.micro-focus-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  /* Dark dimming */
+  z-index: 2147483646;
+  /* Very high z-index */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  /* Let clicks pass through initially if needed, but usually we want to block */
+  display: none;
+}
+
+.micro-focus-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  display: block;
+  backdrop-filter: blur(2px);
+}
+
+/* Highlighted element class */
+.micro-focus-highlight {
+  position: relative;
+  z-index: 2147483647 !important;
+  /* Highest z-index */
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+  /* Fallback/Extra dimming */
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+/* Optional: Add a subtle glow to the focused element */
+.micro-focus-highlight::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2147483647;
+}
